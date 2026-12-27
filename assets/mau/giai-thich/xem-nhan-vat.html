@@ -1,0 +1,26 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>Bảng nhân vật</title>
+<!-- © 2026 MrDee. Mỗi vai một hàng: trước, sau, rồi các nét mặt. Mở qua máy chủ của dự án. -->
+<link rel="icon" href="data:,">
+<style>body{margin:0;background:#e9e2d4;font:600 20px "Segoe UI",sans-serif;color:#2b2735}section{display:flex;align-items:flex-end;border-bottom:1px solid #cdc3b0}h2{width:120px;padding:16px;font-size:22px}figure{margin:0;text-align:center}figcaption{padding-bottom:12px;font-size:15px}</style>
+<body>
+<script src="../../dong-co/character.js"></script>
+<script src="../../dong-co/nhan-vat-chung.js"></script>
+<script src="../../dong-co/mrdee/may14.js"></script>
+<script src="cast.js"></script>
+<script>
+(async()=>{
+  await window.choGiay;
+  const O=[['Trước','neutral'],['Sau lưng','neutral',true],['Vui','happy'],['Nghĩ','thinking'],['Ngạc nhiên','surprised'],['Buồn','sad'],['Lo','worried']];
+  for(const [ten,vai] of Object.entries(window.CAST)){
+    const hang=document.body.appendChild(document.createElement('section'));
+    hang.appendChild(document.createElement('h2')).textContent=vai.name||ten;
+    for(const [nhan,expr,back] of O){
+      const o=hang.appendChild(document.createElement('figure')),c=o.appendChild(document.createElement('canvas'));
+      c.width=230;c.height=460;
+      StickKit.drawCharacter(c.getContext('2d'),vai,{D:104,x:115,y:425,expr,back:!!back});
+      o.appendChild(document.createElement('figcaption')).textContent=nhan;
+    }
+  }
+  document.title='ready';
+})().catch(e=>{document.title='error: '+e.message;throw e});
+</script></body></html>

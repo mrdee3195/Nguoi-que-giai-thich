@@ -1,0 +1,191 @@
+{
+  "version": 9,
+  "demo": true,
+  "series": "giai-thich",
+  "captions": "tu-su",
+  "approved": {
+    "script": false,
+    "cast": false,
+    "props": false,
+    "rooms": false,
+    "board": false
+  },
+  "story": {
+    "question": "",
+    "wrongBelief": "",
+    "answer": "",
+    "sources": [],
+    "lesson": "",
+    "openings": [],
+    "choice": "",
+    "returnImage": ""
+  },
+  "duration": 5,
+  "anchors": {},
+  "cast": {
+    "an": {
+      "identity": "an-xanh"
+    }
+  },
+  "props": {
+    "may": {
+      "pos": [
+        -0.04,
+        1.04,
+        0.22
+      ],
+      "owner": "an",
+      "side": "R",
+      "power": 0.85
+    }
+  },
+  "shots": [
+    {
+      "id": "cho",
+      "start": 0,
+      "room": "nha",
+      "time": "day",
+      "purpose": "Nhìn thấy điện thoại",
+      "actors": {
+        "an": {
+          "pos": [
+            -0.28,
+            0,
+            0
+          ]
+        }
+      },
+      "show": [
+        "may"
+      ],
+      "camera": {
+        "eye": [
+          0,
+          1.22,
+          2.9
+        ],
+        "endEye": [
+          0.1,
+          1.22,
+          2.65
+        ],
+        "look": [
+          -0.12,
+          1,
+          0.1
+        ],
+        "angle": "medium",
+        "settle": 1
+      }
+    },
+    {
+      "id": "dat",
+      "start": 1.5,
+      "room": "nha",
+      "time": "night",
+      "lamp": [
+        -0.7,
+        2,
+        0.8
+      ],
+      "purpose": "Đặt máy xuống bàn sau một ngày dài",
+      "actors": {
+        "an": {
+          "pos": [
+            -0.28,
+            0,
+            0
+          ]
+        }
+      },
+      "show": [
+        "may"
+      ],
+      "avoid": [
+        [
+          1230,
+          1710
+        ]
+      ],
+      "camera": {
+        "eye": [
+          0.06,
+          1.32,
+          2.25
+        ],
+        "look": [
+          -0.14,
+          1.09,
+          0.15
+        ],
+        "angle": "close",
+        "hold": true
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "nhin",
+      "kind": "look",
+      "actor": "an",
+      "target": "may",
+      "at": 0.35,
+      "expr": "thinking",
+      "persist": true
+    },
+    {
+      "id": "cham",
+      "kind": "place",
+      "at": 2.5,
+      "actor": "an",
+      "prop": "may",
+      "to": [
+        0.08,
+        0.79,
+        0.29
+      ],
+      "lead": 16,
+      "release": 11,
+      "turn": 0.2
+    },
+    {
+      "id": "tat",
+      "kind": "screen",
+      "prop": "may",
+      "at": 2.8,
+      "power": 0
+    },
+    {
+      "id": "cho-doi",
+      "kind": "look",
+      "actor": "an",
+      "at": 3.2,
+      "target": [
+        0.6,
+        1.46,
+        0.35
+      ],
+      "blink": true,
+      "expr": "surprised"
+    }
+  ],
+  "v10": {
+    "version": 10,
+    "format": "giai-thich"
+  },
+  "v11": {
+    "version": 11,
+    "tailoring": "detail",
+    "softSpeech": true
+  },
+  "khop14": 1,
+  "dang14": 1,
+  "dep14": {
+    "mau": "tuoi",
+    "nen": 0.85,
+    "nang": 1.1
+  },
+  "assets": [
+    "arms14.js"
+  ]
+}

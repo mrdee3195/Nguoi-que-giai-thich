@@ -1,0 +1,10 @@
+{
+  "name": "mrdee-studio",
+  "productName": "MrDee Studio",
+  "version": "14.0.0",
+  "main": "main.cjs",
+  "private": true,
+  "dependencies": {
+    "electron": "45.7.0"
+  }
+}

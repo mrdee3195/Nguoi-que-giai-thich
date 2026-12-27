@@ -1,0 +1,14 @@
+{
+  "name": "mrdee-studio-engine",
+  "version": "14.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MrDee Studio: 2D stick figures acting inside Three.js sets, exported frame by frame",
+  "author": "MrDee",
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": {"node": ">=20"},
+  "dependencies": {
+    "three": "0.160.0",
+    "puppeteer-core": "22.15.0"
+  }
+}

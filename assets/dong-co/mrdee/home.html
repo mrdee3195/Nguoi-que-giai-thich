@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="vi" translate="no"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MrDee Studio · Dự án</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./home.css"></head>
+<body>
+<header><div class="brand"><svg width="38" height="38" viewBox="0 0 34 34"><defs><linearGradient id="brand" x2="1" y2="1"><stop stop-color="#baa2ff"/><stop offset="1" stop-color="#7044ef"/></linearGradient></defs><rect x="1" y="1" width="32" height="32" rx="10" fill="url(#brand)"/><path d="M8 23V10l8 7 5-5v11" fill="none" stroke="white" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 11l6 6-6 6" fill="#fff"/></svg>MrDee Studio <small>V14</small></div>
+<span class="local">Trên máy này</span><button id="open" hidden>Mở tệp .mrdee</button></header>
+<main><section class="row"><div><span class="over">KHÔNG GIAN LÀM VIỆC</span><h1>Dự án của anh</h1></div>
+<label class="search"><input type="search" id="find" aria-label="Tìm kiếm dự án" placeholder="Tìm tên hoặc số tập…" autocomplete="off"></label></section>
+<nav><button id="all">Tất cả</button><button id="final">Đã chốt</button><button id="copy">Bản sao</button>
+<select aria-label="Sắp xếp" id="sort"><option value="recent">Mới chỉnh sửa</option><option value="chapter">Thứ tự tập</option><option value="name">Tên A – Z</option></select></nav>
+<div id="grid" aria-live="polite"></div>
+<div id="demo"></div>
+<p id="message" role="status"></p>
+</main>
+<dialog id="dialog"><section class="row"><h2 id="heading"></h2><button id="close" title="Đóng" aria-label="Đóng"></button></section><div id="body"></div></dialog>
+<script type="module" src="./home.js"></script></body></html>

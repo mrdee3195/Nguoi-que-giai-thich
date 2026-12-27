@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi" translate="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MrDee Studio • V14</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css"></head>
+<body>
+<header>
+ <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34"><defs><linearGradient id="brand" x2="1" y2="1"><stop stop-color="#b7a0ff"/><stop offset="1" stop-color="#7854f7"/></linearGradient></defs><rect x="1" y="1" width="32" height="32" rx="10" fill="url(#brand)"/><path d="M8 23V10l8 7 5-5v11" fill="none" stroke="white" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 11l6 6-6 6" fill="#fff"/></svg>MrDee Studio <small>V14</small></div>
+ <a class="goHome" href="/" title="Về danh sách dự án">Dự án</a><select id="episodes" aria-label="Chọn tập"></select><span id="saved"></span><div class="grow"></div>
+ <button id="undo" class="icon" title="Hoàn tác (Ctrl Z)"></button><button id="redo" class="icon" title="Làm lại (Ctrl Y)"></button>
+ <button id="history" class="icon" title="Lịch sử bản chỉnh"></button><span class="divider"></span>
+ <button id="save">Lưu bản chỉnh</button><button id="render" class="primary">Xuất hình</button>
+</header>
+<main>
+ <nav id="tabs" aria-label="Công cụ"></nav>
+ <aside class="right"><div class="paneTitle"><h2 id="paneName"></h2><small id="paneHint"></small></div><div id="panel"></div></aside>
+ <section class="stage">
+   <div class="tools"><select id="target" aria-label="Chọn đối tượng"></select><div class="grow"></div><button id="proxy" aria-pressed="false" title="Đổi độ phân giải xem trước. Xuất phim luôn dùng bản đầy đủ.">540p</button><button id="before" title="So với bản chưa chỉnh">So bản gốc</button><button id="safe" class="icon" aria-pressed="false" title="Vùng an toàn"></button><button id="photo" class="icon" title="Lưu ảnh PNG"></button><button id="full" class="icon" title="Phóng to / thu nhỏ khung xem"></button></div>
+   <div class="well">
+    <div id="screen"><iframe id="view" scrolling="no" title="Cảnh 3D"></iframe><div id="touch"></div><div id="guides" hidden><i></i><i></i><span>Vùng nút ứng dụng</span></div><div id="caption"></div></div>
+    <div id="loading">Đang mở cảnh 3D…</div>
+   </div>
+   <div class="transport"><span id="timer" class="mono"></span><div><button id="prev" class="icon" title="Lùi một khung"></button><button id="play" title="Phát / tạm dừng (Space)" aria-label="Phát"></button><button id="next" class="icon" title="Tiến một khung"></button></div><span id="warning"></span></div>
+ </section>
+ <aside class="left">
+   <div class="row"><h2 data-icon="layers">Phân cảnh</h2><small id="total"></small></div>
+   <label class="search" data-icon="search"><input id="find" placeholder="Tìm cảnh, nhân vật…" aria-label="Tìm cảnh"></label>
+   <div id="list"></div><button id="check">Kiểm tra khung hình</button>
+ </aside>
+</main>
+<section class="tracks">
+  <div class="row"><b data-icon="time">Dòng thời gian</b><div id="meta"></div><div class="grow"></div><button id="sound" aria-pressed="false">Nghe khi phát</button><span class="divider"></span><button id="minus" class="icon" title="Thu nhỏ"></button><input type="range" min="1" max="32" step=".5" value="1" id="zoom" aria-label="Độ phóng đại"><button id="plus" class="icon" title="Phóng to"></button></div>
+  <div class="timeline"><div class="labels"><span>Giây</span><span>Lời</span><span data-icon="layers">Cảnh</span><span data-icon="Máy quay">Máy quay</span><span data-icon="SFX">SFX</span><span data-icon="Nhân vật">Giọng</span><span data-icon="Nhạc nền">Nhạc nền</span></div><div id="scroll"><div id="strip"></div></div></div>
+</section>
+<dialog id="pop"><div class="row"><h2 id="heading"></h2><button id="close" class="icon" title="Đóng"></button></div><div id="body"></div></dialog>
+<div id="toast" role="status"></div>
+<script type="module" src="./editor.js"></script>
+</body></html>

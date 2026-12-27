@@ -1,0 +1,51 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>MrDee Studio V14</title>
+<link rel="icon" href="data:,">
+<style>body{margin:0;background:#17161a}canvas{display:block;width:auto;height:100vh;margin:auto}</style>
+<script type="importmap">{"imports":{"three":"../../dong-co/node_modules/three/build/three.module.js","three/addons/":"../../dong-co/node_modules/three/examples/jsm/"}}</script>
+<body>
+<script src="../../dong-co/character.js"></script>
+<script src="../../dong-co/nhan-vat-chung.js"></script>
+<script src="../../dong-co/mrdee/may14.js"></script>
+<script src="cast.js"></script>
+<script type="module">
+import {createV10} from '../../dong-co/v10.js';
+import {mount11} from '../../dong-co/mrdee/runtime14.js';
+import {dep14} from '../../dong-co/mrdee/dep14.js';
+import {truot14} from '../../dong-co/mrdee/truot14.js';
+import {installArms} from './arms14.js';
+import {build} from './canh.js';
+const get=async name=>{
+  const r=await fetch(name,{cache:'no-store'});
+  if(!r.ok)throw Error(name+' '+r.status);
+  return r.json();
+};
+try{
+  const q=new URLSearchParams(location.search),render=q.has('render'),p=await get('timeline-v9.json');
+  if(render&&!p.ready)throw Error('Cần bản thật, mốc giọng và đủ các bước duyệt');
+  if(render){
+    for(const [file,expected] of Object.entries(Object.assign({},p.inputs,...p.shots.map(s=>s.inputs11)))){
+      const response=await fetch(file,{cache:'no-store'});
+      if(!response.ok)throw Error('Thiếu '+file);
+      const digest=await crypto.subtle.digest('SHA-256',await response.arrayBuffer());
+      const actual=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
+      if(actual!==expected)throw Error('Cần cập nhật timeline sau khi sửa '+file);
+    }
+  }
+  const words=p.inputs['voice/moc-chu.json']?await get('voice/moc-chu.json'):[];
+  const api=await createV10(p,{quality:render?'final':(q.get('quality')||'balanced'),cast:window.CAST,words});
+  dep14(api);
+  await window.choGiay;
+  await build(api);
+  await mount11(api,words);
+  api.dep14.gan();
+  truot14(api);
+  installArms(api);
+  api.renderer.domElement.hidden=true;
+  api.renderer.domElement.style.display='none';document.body.appendChild(api.canvas);
+  window.__SH=p.shots.map(s=>[s.a/30,s.b/30]);
+  window.__S=p.times;window.__reviewV9=p.review;
+  window.renderAt=t=>{api.renderAt(t)};
+  if(render)await api.exportV9();
+  else{window.renderAt(Number(q.get('t')||0));document.title='ready'}
+}catch(e){document.title='error: '+e.message;throw e}
+</script></body></html>
