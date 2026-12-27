@@ -288,7 +288,7 @@ const KHO = {rong: 3.4, cao: 4.4, dat: .14};
 export function makeChar(spec, parent, opt = {}) {
   const giay = document.createElement('canvas');
   giay.width = Math.round(DPX * KHO.rong); giay.height = Math.round(DPX * KHO.cao);
-  const g = giay.getContext('2d'), chan = {x: giay.width / 2, y: giay.height - DPX * KHO.dat};
+  const g = giay.getContext('2d'), khoCao = giay.height, chan = {x: giay.width / 2, y: khoCao - DPX * KHO.dat};
   const tex = Object.assign(new THREE.CanvasTexture(giay), {colorSpace: THREE.SRGBColorSpace, anisotropy: 8});
   // Canvas normal map 1/4 độ phân giải (cập nhật <1.2ms mỗi khi đổi pose!)
   const nc = document.createElement('canvas'); nc.width = Math.round(giay.width / 4); nc.height = Math.round(giay.height / 4);
@@ -338,12 +338,13 @@ export function makeChar(spec, parent, opt = {}) {
     const dang = JSON.stringify({e: st.expr, p: st.pose, a: st.anim, f: st.foot, k: st.propKey, l: st.flip, b: st.back});
     if (dang === daVe) return;
     daVe = dang;
-    g.setTransform(1, 0, 0, 1, 0, 0);
-    g.clearRect(0, 0, giay.width, giay.height);
-    if (st.flip) g.setTransform(-1, 0, 0, 1, giay.width, 0);
+    // Tủ đồ có thể đặt sẵn tỉ lệ trên tấm này để vẽ nét hơn, nên không được đặt lại phép biến đổi.
+    g.save();
+    g.clearRect(0, 0, 2 * chan.x, khoCao);
+    if (st.flip) { g.translate(2 * chan.x, 0); g.scale(-1, 1); }
     const {expr, pose, anim, foot, prop, noSpecProp, back} = st;
     (st.draw14 || window.StickKit.drawCharacter)(g, spec, {...chan, D: DPX, shadow: false, expr, pose, anim, foot, prop, noSpecProp, back});
-    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.restore();
     tex.needsUpdate = true;
     if (opt.cardShade !== false) updateSilhouetteNormal(giay, nc, normTex);
   }};
